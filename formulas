@@ -1,0 +1,13 @@
+=LET(
+  result, IFERROR(VLOOKUP(A2, IMPORTRANGE("https://docs.google.com/spreadsheets/d/1b6x5-OEmRbeITzex0JdzMH3feW_gfaw5JP0M6B89gnM/edit", "All Students!R:V"), 2, FALSE), "Not Active"),
+  IF(result = B2, "Same School", result)
+)
+
+=SWITCH(A2,
+VLOOKUP(A2,CoBro2024!A:A,1,FALSE),"Located",
+VLOOKUP(A2,CoBro2027!A:A,1,FALSE),"Located",
+"Not In System")
+
+=IF(A10=IFERROR(
+      VLOOKUP(A10, IMPORTRANGE("https://docs.google.com/spreadsheets/d/1b6x5-OEmRbeITzex0JdzMH3feW_gfaw5JP0M6B89gnM/edit", "All Students!R:V"), 1, FALSE),"Not Active"),
+    "Active","Not Active")
